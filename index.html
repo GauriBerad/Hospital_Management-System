@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>responsive navbar</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+<nav class="navbar">
+    <div class="firstPortion">
+        <img class="logo" src="logo.png" alt="logo">
+    </div>
+    <ul class="nav-links">
+        <li class="move"><a href="#">+91 90280 89298</a></li>
+        <img class="logo2" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2FACHSfooter.png&w=640&q=75">
+        <img class="logo2" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2FHACCPfooter.png&w=640&q=75">
+        <li class="move"><a href="#"><i class="fa-solid fa-user-doctor"></i>Second Opinion</a></li>
+        <li class="move"><a href="#"><i class="fa-solid fa-stethoscope"></i>Our Speciality</a></li>
+    </ul>
+</nav>
+<div class="panel">
+    <ul class="nav-links1">
+  <li class="move1" data-target="1"><a href="#">About Us<i class="fa-solid fa-angle-down"></i></a></li>
+  <li class="move1" data-target="2"><a href="#">Patient Care<i class="fa-solid fa-angle-down"></i></a></li>
+  <li class="move1" data-target="3"><a href="#">Services<i class="fa-solid fa-angle-down"></i></a></li>
+  <li class="move1" data-target="4"><a href="#">Academics<i class="fa-solid fa-angle-down"></i></a></li>
+  <li class="move1"><a href="#">Blogs</a></li>
+</ul>
+
+    <ul class="hidemove1">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Mission $ Vision</a></li>
+        <li><a href="#">Accreditations & Awards</a></li>
+        <li><a href="#">Quality Policy</a></li>
+        <li><a href="#">Ethics Committee</a></li>
+        <li><a href="#">CSR Initiatives</a></li>
+        <li class="close"><a href="#"><i class="fa-solid fa-xmark"></i></a></li>
+    </ul>
+     <ul class="hidemove2">
+        <li><a href="#">Find a Doctor</a></li>
+        <li><a href="#">Book an Appointment</a></li>
+        <li><a href="#">Wellness Packages</a></li>
+        <li><a href="#">Diagnostic Services</a></li>
+        <li><a href="#">Insurance & TPA</a></li>
+        <li><a href="#">View Reports</a></li>
+        <li><a href="#">Hospital Visit</a></li>
+        <li><a href="#">Patient Testimonial</a></li>
+        <li class="close"><a href="#"><i class="fa-solid fa-xmark"></i></a></li>
+    </ul>
+     <ul class="hidemove3">
+        <li><a href="#">Specialities</a></li>
+        <li><a href="#">Home Care Services</a></li>
+        <li class="close"><a href="#"><i class="fa-solid fa-xmark"></i></a></li>
+    </ul>
+    <ul class="hidemove4">
+        <li><a href="#">Programs</a></li>
+        <li><a href="#">Internships & Observations</a></li>
+        <li><a href="#">Students Gallery</a></li>
+        <li class="close"><a href="#"><i class="fa-solid fa-xmark"></i></a></li>
+    </ul>
+
+    <div class="log">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i id="menu" class="fa-solid fa-bars"></i>
+    </div>
+</div>
+
+<div class="adv">
+    <img src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2FEvenging-OPD-web-Banner-desk.jpg&w=3840&q=75">
+</div>
+
+<div class="msg">
+    <p id="1">Best Multispeciality Hospital in Pimpri-Chinchwad Pune</p>
+    <hr>
+    <p id="2">Book Your Appointment Online</p>
+</div>
+
+<div class="EMERGENCY">
+    <p>EMERGENCY</p>
+</div>
+
+
+<section class="appointment-services">
+
+  <a href="appointment_form.html" class="service-card-link">
+    <div class="service-card">
+      <i class="fa-regular fa-calendar-plus"></i>
+      <h3>Book an Appointment</h3>
+    </div>
+  </a>
+
+  <a href="scheduled_appointments.php" class="service-card-link">
+    <div class="service-card">
+      <i class="fa-solid fa-address-card"></i>
+      <h3>Scheduled Appointment</h3>
+    </div>
+  </a>
+
+  <a href="diagnostics.php" class="service-card-link">
+    <div class="service-card">
+      <i class="fa-solid fa-microscope"></i>
+      <h3>Diagnostic Services</h3>
+    </div>
+  </a>
+
+  <a href="wellness.php" class="service-card-link">
+    <div class="service-card">
+      <i class="fa-solid fa-heart-circle-plus"></i>
+      <h3>Wellness Packages</h3>
+    </div>
+  </a>
+
+  <a href="patients.php" class="service-card-link">
+    <div class="service-card">
+      <i class="fa-solid fa-bed-pulse"></i>
+      <h3>Patients</h3>
+    </div>
+  </a>
+
+  <a href="rooms.php" class="service-card-link">
+    <div class="service-card">
+      <i class="fa-solid fa-people-roof"></i>
+      <h3>Rooms</h3>
+    </div>
+  </a>
+
+  <a href="staff.php" class="service-card-link">
+    <div class="service-card">
+      <i class="fa-solid fa-hospital-user"></i>
+      <h3>Staff</h3>
+    </div>
+  </a>
+
+  <a href="facilities.php" class="service-card-link">
+    <div class="service-card">
+      <i class="fa-solid fa-bed"></i>
+      <h3>Facilities</h3>
+    </div>
+  </a>
+
+  <!-- Check Room Button (use specialties-footer button class) -->
+  <div class="specialties-footer">
+    <button onclick="window.location.href='check_room.php'">Check Room</button>
+  </div>
+
+</section>
+
+
+<section class="specialties">
+  <h2>Our Specialties</h2>
+  <div class="specialties-grid">
+    <div class="specialty-card">
+        <img style="width: 60px;" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Fcardiac_science.png&w=828&q=75">
+      <h3>Cardiac Sciences</h3>
+    </div>
+    <div class="specialty-card">
+        <img style="width: 60px;" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Fneuroscience.png&w=828&q=75">
+      <h3>Neuro Sciences</h3>
+    </div>
+    <div class="specialty-card">
+        <img style="width: 60px;" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Frobotic_surgery.png&w=828&q=75">
+      <h3>Robotic Surgery</h3>
+    </div>
+    <div class="specialty-card">
+        <img style="width: 60px;" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Fmother_%26_child.png&w=828&q=75">
+      <h3>Mother & Child</h3>
+    </div>
+    <div class="specialty-card">
+        <img style="width: 60px;" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Forthopedic_%26_joint_replacement.png&w=828&q=75">
+      <h3>Orthopedic</h3>
+    </div>
+    <div class="specialty-card">
+        <img style="width: 60px;" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Fgastroenterology_%26_hepatology.png&w=828&q=75">
+      <h3>Gastroenterology</h3>
+    </div>
+  </div>
+  <div class="specialties-footer">
+    <button>All Specialties →</button>
+  </div>
+</section>
+<!-- Why Choose Section -->
+<section class="why-choose">
+  <div class="why-container">
+    <div class="why-image">
+      <img src="hospital.png" alt="Hospital Building">
+    </div>
+    <div class="why-text">
+      <h2>Why Choose Trio Hospital</h2>
+      <p>
+        Healthcare shouldn’t be a luxury. At Trio Hospital, 
+        often regarded as the best hospital in Pimpri, our 500+ bed NABH-accredited 
+        facility brings together some of Pune’s finest specialists, ensuring exceptional 
+        care for all your health needs. Unlike other hospitals in Pimpri-Chinchwad, 
+        from walk-in consultations, our full-time specialists are dedicated solely to 
+        your care. They follow your progress, understand your case thoroughly, and are 
+        available round-the-clock...
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Our Team Section -->
+<section class="our-team">
+  <div class="team-header">
+    <h2>Our Team of Experts</h2>
+    <a href="#">View All</a>
+  </div>
+
+  <div class="team-grid">
+    <div class="team-card">
+      <img src="gauri.png" alt="Dr. Rajiv Bundashah Sethi">
+      <h3>Dr. Gauri Berad</h3>
+      <p>Senior Director</p>
+      <button>View Profile</button>
+    </div>
+    <div class="team-card">
+      <img src="siddhi.png" alt="Dr. Rakesh Ranjan">
+      <h3>Dr.Siddhi Tekawade</h3>
+      <p>Senior Director</p>
+      <button>View Profile</button>
+    </div>
+    <div class="team-card">
+      <img src="hitali.png" alt="Dr. Nikhil Sadananad Parwate">
+      <h3>Dr.Hitali Nathwani</h3>
+      <p>Associate Director</p>
+      <button>View Profile</button>
+    </div>
+  </div>
+</section>
+<!-- Why We Stand Out Section -->
+<section class="why-standout">
+  <h2>Why We Stand Out?</h2>
+  <div class="standout-grid">
+    <div class="standout-card">
+      <img src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2FGroup-91.png&w=256&q=75" alt="Compassionate Care">
+      <h3>Compassionate Care</h3>
+      <p>
+        Our team of compassionate caregivers is dedicated to providing emotional support and comfort to our patients and their families. We firmly believe that empathy and understanding are essential components of holistic healthcare.
+      </p>
+    </div>
+    <div class="standout-card">
+      <img src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2FGroup-92.png&w=128&q=75" alt="Accessible Healthcare">
+      <h3>Accessible Healthcare</h3>
+      <p>
+        We are committed to making healthcare accessible and convenient for all our patients. We offer convenient appointment times and locations to make it easy for our patients to receive the care they need.
+      </p>
+    </div>
+    <div class="standout-card">
+      <img src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2FGroup-93.png&w=128&q=75" alt="Holistic Wellness Programs">
+      <h3>Holistic Wellness Programs</h3>
+      <p>
+        We prioritize the holistic well-being of our patients through a range of wellness packages, including preventive healthcare, comprehensive health checkups, packages tailored for seniors, well-woman checkups, and basic packages.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-logo">
+      <img src="logo.png" alt="Hospital Logo">
+      <p>
+        TRIO HOSPITAL,ISCKON ROAD , CHINCHWAD, PUNE – 411033, MAHARASHTRA, INDIA
+      </p>
+      <p>📞 +91 9881123006</p>
+      <p>✉️ corporate.desk@gauriberad.com</p>
+      <div class="social-icons">
+        <a href="#"><i class="fa-brands fa-facebook"></i></a>
+        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+        <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#">Find a Doctor</a></li>
+        <li><a href="#">Book an Appointment</a></li>
+        <li><a href="#">Leave a Feedback</a></li>
+        <li><a href="#">Career</a></li>
+        <li><a href="#">Insurance & TPA</a></li>
+        <li><a href="#">International Patient</a></li>
+        <li><a href="#">Doctors by Specialty</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-links">
+      <h4>Center of Excellence</h4>
+      <ul>
+        <li><a href="#">Cardiac Sciences</a></li>
+        <li><a href="#">Neuro Sciences</a></li>
+        <li><a href="#">Oncology</a></li>
+        <li><a href="#">Mother & Child</a></li>
+        <li><a href="#">Robotic Assisted Surgery</a></li>
+        <li><a href="#">Gastro Sciences</a></li>
+        <li><a href="#">Emergency & Critical Care</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>Emergency No: +91 9881123033 | 020 30717777 / 020 40707777 | Appointment No: +91 9881123006</p>
+    <p>© 2025 Trio Health Services Ltd. | All Rights Reserved | Designed by Gauri Berad</p>
+  </div>
+</footer>
+
+
+</body>
+<script src="app.js"></script>
+</html>
