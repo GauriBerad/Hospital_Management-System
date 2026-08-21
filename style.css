@@ -1,0 +1,626 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+body {
+    background-color: #f8fafc; /* Clean, modern light backdrop */
+}
+/* 1st nav bar */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Keeps logo left and links right */
+    background-color: #ffffff;
+    padding: 10px 25px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.firstPortion, .leftPortion {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    height: 55px !important;
+    width: auto !important;  
+    object-fit: contain;
+    filter: contrast(150%) brightness(90%); /* Makes faded logos look dark, sharp, and bold */
+}
+
+/* Ensure the right side links align nicely with the logo */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Adds clean, even spacing between the buttons and badges */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.logo2 {
+    width: 40px;
+}
+.move {
+    background-color: #1e3a8a; /* Deep professional blue */
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+.nav-links li {
+    list-style: none;
+}
+.nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+/* 2nd nav bar - Professional Blue Theme */
+.panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: #1e3a8a !important; /* Rich blue bar */
+    padding: 6px 6px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+.nav-links1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin: 0px 20px 5px 200px;
+}
+.move1 {
+    background-color: transparent !important;
+}
+.nav-links1 li {
+    list-style: none;
+}
+.nav-links1 li a {
+    text-decoration: none;
+    color: white !important; /* Crisp white text for high contrast */
+    background-color: transparent !important;
+    font-size: 20px;
+    font-weight: 700;
+}
+.nav-links1 li a:hover {
+    color: #93c5fd !important; /* Soft blue hover tint */
+}
+
+/* Precise positioning so each dropdown aligns under its own tab */
+.hidemove1, .hidemove2, .hidemove3, .hidemove4 {
+    position: absolute;
+    top: 100%;
+    width: 230px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-top: 4px solid #2563eb;
+    display: none;
+    z-index: 1000;
+    padding: 5px 0;
+}
+
+/* Desktop screen dropdown positioning */
+@media (min-width: 769px) {
+    .hidemove1 { left: 450px; }
+    .hidemove2 { left: 600px; }
+    .hidemove3 { left: 760px; }
+    .hidemove4 { left: 900px; }
+}
+
+/* Mobile screen fallback so dropdowns don't break layout */
+@media (max-width: 768px) {
+    .hidemove1, .hidemove2, .hidemove3, .hidemove4 {
+        position: relative !important;
+        left: 0 !important;
+        width: 100% !important;
+    }
+}
+.hidemove1 li, .hidemove2 li, .hidemove3 li, .hidemove4 li {
+    list-style: none;
+    border-bottom: 1px solid #f1f5f9; /* Line between items */
+}
+.hidemove1 li:last-child, .hidemove2 li:last-child, .hidemove3 li:last-child, .hidemove4 li:last-child {
+    border-bottom: none; /* Removes line from the last item */
+}
+.hidemove1 li a, .hidemove2 li a, .hidemove3 li a, .hidemove4 li a {
+    text-decoration: none;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centers the text horizontally */
+    text-align: center;
+    padding: 10px 12px;
+    background-color: transparent !important;
+}
+.hidemove1 li a:hover, .hidemove2 li a:hover, .hidemove3 li a:hover, .hidemove4 li a:hover {
+    background-color: #eff6ff;
+    color: #2563eb;
+    transition: 0.2s;
+} 
+.close a {
+    color: #dc2626 !important;
+    font-weight: bold;
+    justify-content: center;
+}
+
+/* Hide the search and menu icons on desktop screens by default */
+.panel .log {
+    display: none;
+}
+
+/* Show them only on mobile screens (768px width and below) */
+@media (max-width: 768px) {
+    .panel .log {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+}
+
+/* advertisement */
+.adv img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.adv {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+/* message */
+.msg p {
+    display: flex;
+    align-items: center;
+    color: #1e293b;
+    height: 40px;
+    font-size: 1.90rem;
+    width: 90%;
+    margin: 20px;
+    font-weight: 600;
+}
+.msg hr {
+    width: 50%;
+    border: 2px solid #1e3a8a;
+}
+/* emergency */
+.EMERGENCY {
+    background-color: #DC143C;
+    color: white;
+    font-weight: bold;
+    font-size: 1.2rem;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    position: fixed;
+    top: 200px;
+    left: 0;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 999;
+}
+
+/* Appointment Services Section */
+.appointment-services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+    justify-items: center;
+}
+
+.service-card {
+    background: #e0f2fe; /* Soft clean blue card tone */
+    border-radius: 10px;
+    padding: 30px 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid #bae6fd;
+    transition: transform 0.3s;
+    cursor: pointer;
+    width: 200px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.service-card-link,
+.service-card-link h3 {
+    text-decoration: none;
+    color: inherit;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card h3 {
+    font-size: 1.1rem;
+    color: #0369a1;
+}
+
+/* Specialties Section */
+.specialties {
+    background: #f1f5f9; 
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.specialties h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+.specialties-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.specialty-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.specialty-card:hover {
+    transform: translateY(-5px);
+}
+
+.specialty-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #1e3a8a;
+}
+
+/* Why Choose Section */
+.why-choose {
+    padding: 60px 20px;
+    background: #fff;
+}
+
+.why-container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1100px;
+    margin: 0 auto;
+    gap: 30px;
+    align-items: center;
+}
+
+.why-image img {
+    max-width: 500px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.why-text {
+    flex: 1;
+}
+
+.why-text h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: #1e293b;
+}
+
+.why-text p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #475569;
+}
+
+/* Team Section */
+.our-team {
+    padding: 60px 20px;
+    background: #f8fafc;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.team-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #2563eb;
+    padding-bottom: 10px;
+}
+
+.team-header h2 {
+    font-size: 1.8rem;
+    color: #1e293b;
+}
+
+.team-header a {
+    color: #2563eb;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.team-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.team-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: #1e293b;
+}
+
+.team-card p {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+    color: #64748b;
+}
+
+.team-card button {
+    background: #2563eb;
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.team-card button:hover {
+    background: #1d4ed8;
+}
+
+/* Why We Stand Out Section */
+.why-standout {
+    padding: 60px 20px;
+    background: #fff;
+    text-align: center;
+}
+
+.why-standout h2 {
+    font-size: 1.8rem;
+    margin-bottom: 40px;
+    color: #1e293b;
+    border-bottom: 2px solid #2563eb;
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.standout-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.standout-card {
+    background: #f0fdf4;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #bbf7d0;
+    transition: transform 0.3s;
+}
+
+.standout-card:hover {
+    transform: translateY(-5px);
+}
+
+.standout-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border-radius: 50%;
+}
+
+.standout-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    color: #166534;
+}
+
+.standout-card p {
+    font-size: 0.95rem;
+    color: #475569;
+    line-height: 1.5;
+}
+
+/* Footer */
+.footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 40px 20px;
+    margin-top: 50px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-logo img {
+    max-width: 200px;
+    margin-bottom: 15px;
+    filter: brightness(0) invert(1);
+}
+
+.footer-logo p {
+    color: #94a3b8;
+    margin: 5px 0;
+}
+
+.social-icons a {
+    margin-right: 10px;
+    font-size: 1.2rem;
+    color: #94a3b8;
+}
+
+.social-icons a:hover {
+    color: #ffffff;
+}
+
+.footer-links h4 {
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links ul li {
+    margin-bottom: 8px;
+}
+
+.footer-links ul li a {
+    text-decoration: none;
+    color: #94a3b8;
+}
+
+.footer-links ul li a:hover {
+    color: #ffffff;
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 1px solid #1e293b;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* Check room button */
+.specialties-footer {
+    margin-top: 30px;
+}
+.specialties-footer button {
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.specialties-footer button:hover {
+    background: #1e40af;
+}
+.profile-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+}
+
+.profile-btn:hover {
+    background: #1d4ed8;
+}
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 550px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #64748b;
+}
+.close-btn:hover {
+    color: #000;
+}
+.modal-body {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-top: 10px;
+}
+.modal-body img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #2563eb;
+    flex-shrink: 0;
+}
+.specialty-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.specialty-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}

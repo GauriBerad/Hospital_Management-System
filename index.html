@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura General Hospital - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<!-- 1. ALL MODAL POPUP BOXES (HTML)            -->
+
+<!-- Menu Info Popup Modal -->
+<div id="menuModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content" style="max-width: 600px;">
+        <span class="close-btn" onclick="closeMenuModal()">&times;</span>
+        <div style="padding: 10px;">
+            <h2 id="menuModalTitle" style="color: #1e293b; margin-bottom: 12px; font-size: 1.5rem; border-bottom: 2px solid #2563eb; padding-bottom: 8px;"></h2>
+            <p id="menuModalDesc" style="color: #334155; font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px;"></p>
+            <div id="menuModalExtra" style="background: #f8fafc; padding: 15px; border-radius: 8px; border-left: 4px solid #2563eb; color: #475569; font-size: 0.9rem; line-height: 1.5;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Doctor Profile Popup Modal -->
+<div id="doctorModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div class="modal-body">
+            <img id="modalImg" src="" alt="Doctor Image">
+            <div>
+                <h3 id="modalName" style="color: #1e293b; margin-bottom: 2px; font-size: 1.3rem;"></h3>
+                <p id="modalSpecialty" style="color: #2563eb; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px;"></p>
+                <p id="modalExp" style="color: #059669; font-size: 0.85rem; margin-bottom: 10px; font-weight: bold;"></p>
+                <p id="modalAbout" style="color: #334155; font-size: 0.88rem; line-height: 1.5;"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Specialty Info Popup Modal -->
+<div id="specialtyModal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeSpecialtyModal()">&times;</span>
+        <div class="modal-body">
+            <img id="specModalImg" src="" alt="Specialty Icon" style="width: 70px; height: 70px; object-fit: contain;">
+            <div>
+                <h3 id="specModalTitle" style="color: #1e293b; margin-bottom: 8px; font-size: 1.4rem;"></h3>
+                <p id="specModalDesc" style="color: #334155; font-size: 0.92rem; line-height: 1.6;"></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2. MASTER JAVASCRIPT CONTROLLER            -->
+
+<script>
+// Helper function to hide all dropdown menus instantly so they never overlap popups
+function hideAllDropdowns() {
+    const dropdowns = document.querySelectorAll('.hidemove1, .hidemove2, .hidemove3, .hidemove4');
+    dropdowns.forEach(menu => {
+        menu.style.display = 'none';
+    });
+}
+
+// 1. Open Menu Dropdown Modal
+function openMenuModal(title, desc, extraInfo) {
+    hideAllDropdowns();
+    document.getElementById('menuModalTitle').innerText = title;
+    document.getElementById('menuModalDesc').innerText = desc;
+    document.getElementById('menuModalExtra').innerHTML = extraInfo;
+    document.getElementById('menuModal').style.display = 'flex';
+}
+
+// 2. Open Doctor Profile Modal
+function openModal(name, img, specialty, exp, about) {
+    hideAllDropdowns();
+    document.getElementById('modalName').innerText = name;
+    document.getElementById('modalImg').src = img;
+    document.getElementById('modalSpecialty').innerText = specialty;
+    document.getElementById('modalExp').innerText = exp;
+    document.getElementById('modalAbout').innerText = about;
+    document.getElementById('doctorModal').style.display = 'flex';
+}
+
+// 3. Open Specialty Modal
+function openSpecialtyModal(title, img, desc) {
+    hideAllDropdowns();
+    document.getElementById('specModalTitle').innerText = title;
+    document.getElementById('specModalImg').src = img;
+    document.getElementById('specModalDesc').innerText = desc;
+    document.getElementById('specialtyModal').style.display = 'flex';
+}
+
+// 4. Stand Out Modal (Reuses Specialty Modal structure cleanly)
+function openStandoutModal(title, img, desc) {
+    hideAllDropdowns();
+    document.getElementById('specModalTitle').innerText = title;
+    document.getElementById('specModalImg').src = img;
+    document.getElementById('specModalDesc').innerText = desc;
+    document.getElementById('specialtyModal').style.display = 'flex';
+}
+
+// Close Functions
+function closeMenuModal() { document.getElementById('menuModal').style.display = 'none'; }
+function closeModal() { document.getElementById('doctorModal').style.display = 'none'; }
+function closeSpecialtyModal() { document.getElementById('specialtyModal').style.display = 'none'; }
+function closeStandoutModal() { document.getElementById('specialtyModal').style.display = 'none'; }
+
+// Global click listener to close modals when clicking outside the content boxes
+window.addEventListener('click', function(event) {
+    if (event.target.classList.contains('modal-overlay')) {
+        event.target.style.display = 'none';
+    }
+});
+</script>
+<nav class="navbar">
+    <div class="firstPortion">
+        <img class="logo" src="logo.png" alt="logo"> 
+    </div>
+    <ul class="nav-links">
+        <li class="move"><a href="#">+91 90280 89298</a></li>
+        <img class="logo2" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2FACHSfooter.png&w=640&q=75" alt="ACHS">
+        <img class="logo2" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2FHACCPfooter.png&w=640&q=75" alt="HACCP">
+        <li class="move"><a href="#"><i class="fa-solid fa-user-doctor"></i>Second Opinion</a></li>
+        <li class="move"><a href="#"><i class="fa-solid fa-stethoscope"></i>Our Speciality</a></li>
+    </ul>
+</nav>
+
+<div class="panel">
+    <ul class="nav-links1">
+        <li class="move1" data-target="1"><a href="#">About Us<i class="fa-solid fa-angle-down"></i></a></li>
+        <li class="move1" data-target="2"><a href="#">Patient Care<i class="fa-solid fa-angle-down"></i></a></li>
+        <li class="move1" data-target="3"><a href="#">Services<i class="fa-solid fa-angle-down"></i></a></li>
+        <li class="move1" data-target="4"><a href="#">Academics<i class="fa-solid fa-angle-down"></i></a></li>
+        <li class="move1"><a href="#">Blogs</a></li>
+    </ul>
+
+    <!-- About Us Dropdown -->
+    <ul class="hidemove1" style="display: none;">
+        <li><a href="#" onclick="openMenuModal('About Us', 'We are a premier healthcare institution dedicated to medical excellence, patient safety, and compassionate care.', '<strong>Key Pillars:</strong><br>• State-of-the-art infrastructure and advanced diagnostic labs.<br>• Highly experienced panel of doctors, surgeons, and specialists.<br>• 24/7 emergency trauma care and pharmacy support.')">About Us</a></li>
+        <li><a href="#" onclick="openMenuModal('Mission & Vision', 'Our mission is to deliver world-class, affordable healthcare to all, envisioning a healthier and happier community driven by innovation.', '<strong>Core Commitments:</strong><br>• Patient-first philosophy in all clinical decisions.<br>• Continuous medical research and technological integration.<br>• Ethical healthcare practices accessible to everyone.')">Mission & Vision</a></li>
+        <li><a href="#" onclick="openMenuModal('Accreditations & Awards', 'Recognized globally for quality healthcare standards, safety protocols, and medical innovations.', '<strong>Milestones:</strong><br>• National Healthcare Excellence Award Winner.<br>• Certified for rigorous patient safety standards.<br>• Recognized for pioneering minimally invasive robotic surgeries.')">Accreditations & Awards</a></li>
+        <li><a href="#" onclick="openMenuModal('Quality Policy', 'We strictly adhere to international healthcare quality management frameworks to ensure absolute patient safety.', '<strong>Our Standard:</strong><br>• Regular clinical audits and staff training.<br>• Strict adherence to infection control protocols.<br>• Zero-tolerance policy towards medical errors.')">Quality Policy</a></li>
+        <li><a href="#" onclick="openMenuModal('Ethics Committee', 'Our independent ethics committee ensures all clinical practices adhere to the highest ethical and moral standards.', '<strong>Overview:</strong><br>• Reviews all complex clinical trials and research.<br>• Protects patient rights, privacy, and informed consent.<br>• Composed of senior medical jurists and veteran doctors.')">Ethics Committee</a></li>
+        <li><a href="#" onclick="openMenuModal('CSR Initiatives', 'Actively engaged in community welfare, rural health camps, and subsidized treatments for underprivileged sections.', '<strong>Community Impact:</strong><br>• Free monthly health and blood donation camps.<br>• Subsidized diagnostics and senior care packages.<br>• Educational support and health awareness programs.')">CSR Initiatives</a></li>
+        <li class="close"><a href="#"><i class="fa-solid fa-xmark"></i></a></li>
+    </ul>
+    
+    <!-- Patient Care Dropdown -->
+    <ul class="hidemove2" style="display: none;">
+        <li><a href="#" onclick="openMenuModal('Find a Doctor', 'Search through our network of elite medical specialists, directors, and surgeons across various departments.', '<strong>Specialties Covered:</strong><br>• Cardiac, Neuro, Orthopedic, and Robotic Surgery teams.<br>• Access to direct consultation schedules and profile reviews.')">Find a Doctor</a></li>
+        <li><a href="appointment_form.html">Book an Appointment</a></li>
+        <li><a href="wellness.php">Wellness Packages</a></li>
+        <li><a href="diagnostics.php">Diagnostic Services</a></li>
+        <li><a href="#" onclick="openMenuModal('Insurance & TPA', 'We partner with major insurance providers and TPA desks to facilitate cashless hospitalizations and seamless claims.', '<strong>Assistance Includes:</strong><br>• Dedicated desk for fast-track cashless approvals.<br>• Support for corporate and individual health policies.<br>• Transparent billing and documentation guidance.')">Insurance & TPA</a></li>
+        <li><a href="patients.php">View Reports / Patients</a></li>
+        <li><a href="rooms.php">Rooms</a></li>
+        <li><a href="#" onclick="openMenuModal('Patient Testimonials', 'Read inspiring recovery stories and heartfelt feedback from patients treated at our facility.', '<strong>What Patients Say:</strong><br>• Praise for nursing care and doctor attentiveness.<br>• High satisfaction with post-operative recovery support.')">Patient Testimonial</a></li>
+        <li class="close"><a href="#"><i class="fa-solid fa-xmark"></i></a></li>
+    </ul>
+    
+    <!-- Services Dropdown -->
+    <ul class="hidemove3" style="display: none;">
+        <li><a href="#" onclick="openMenuModal('Specialties', 'Explore our comprehensive range of specialized departments including Cardiac, Neuro, Orthopedic, and Robotic Surgery.', '<strong>Department Highlights:</strong><br>• Fully equipped high-dependency units.<br>• Multidisciplinary approach to complex medical cases.')">Specialities</a></li>
+        <li><a href="facilities.php">Home Care Services & Facilities</a></li>
+        <li class="close"><a href="#"><i class="fa-solid fa-xmark"></i></a></li>
+    </ul>
+    
+    <!-- Academics Dropdown -->
+    <ul class="hidemove4" style="display: none;">
+        <li><a href="#" onclick="openMenuModal('Academic Programs', 'Offering advanced medical education, residency training programs, and fellowships for aspiring health professionals.', '<strong>Offerings:</strong><br>• Post-graduate medical fellowships.<br>• Continuous nursing education workshops.')">Programs</a></li>
+        <li><a href="#" onclick="openMenuModal('Internships & Observations', 'Hands-on learning opportunities and clinical observation rotations for medical students worldwide.', '<strong>Program Details:</strong><br>• Direct mentorship under senior department heads.<br>• Exposure to live surgical diagnostics and patient care workflows.')">Internships & Observations</a></li>
+        <li><a href="#" onclick="openMenuModal('Students Gallery', 'A snapshot of our vibrant academic culture, student workshops, conferences, and graduation ceremonies.', '<strong>Highlights:</strong><br>• Annual medical research symposiums.<br>• Interactive student case studies and panels.')">Students Gallery</a></li>
+        <li class="close"><a href="#"><i class="fa-solid fa-xmark"></i></a></li>
+    </ul>
+
+    <div class="log">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <i id="menu" class="fa-solid fa-bars"></i>
+    </div>
+</div>
+
+<div class="adv">
+    <img src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2FEvenging-OPD-web-Banner-desk.jpg&w=3840&q=75" alt="Banner">
+</div>
+
+<div class="msg">
+    <p id="1">Best Multispeciality Hospital in Pimpri-Chinchwad Pune</p>
+    <hr>
+    <p id="2">Book Your Appointment Online</p>
+</div>
+
+<div class="EMERGENCY">
+    <p>EMERGENCY</p>
+</div>
+
+<section class="appointment-services">
+    <a href="appointment_form.html" class="service-card-link">
+        <div class="service-card">
+            <i class="fa-regular fa-calendar-plus"></i>
+            <h3>Book an Appointment</h3>
+        </div>
+    </a>
+
+    <a href="scheduled_appointments.php" class="service-card-link">
+        <div class="service-card">
+            <i class="fa-solid fa-address-card"></i>
+            <h3>Scheduled Appointment</h3>
+        </div>
+    </a>
+
+    <a href="diagnostics.php" class="service-card-link">
+        <div class="service-card">
+            <i class="fa-solid fa-microscope"></i>
+            <h3>Diagnostic Services</h3>
+        </div>
+    </a>
+
+    <a href="wellness.php" class="service-card-link">
+        <div class="service-card">
+            <i class="fa-solid fa-heart-circle-plus"></i>
+            <h3>Wellness Packages</h3>
+        </div>
+    </a>
+
+    <a href="patients.php" class="service-card-link">
+        <div class="service-card">
+            <i class="fa-solid fa-bed-pulse"></i>
+            <h3>Patients</h3>
+        </div>
+    </a>
+
+    <a href="rooms.php" class="service-card-link">
+        <div class="service-card">
+            <i class="fa-solid fa-people-roof"></i>
+            <h3>Rooms</h3>
+        </div>
+    </a>
+
+    <a href="staff.php" class="service-card-link">
+        <div class="service-card">
+            <i class="fa-solid fa-hospital-user"></i>
+            <h3>Staff</h3>
+        </div>
+    </a>
+
+    <a href="facilities.php" class="service-card-link">
+        <div class="service-card">
+            <i class="fa-solid fa-bed"></i>
+            <h3>Facilities</h3>
+        </div>
+    </a>
+
+    <div class="specialties-footer">
+        <button onclick="window.location.href='check_room.php'">Check Room</button>
+    </div>
+</section>
+
+<section class="specialties">
+    <h2>Our Specialties</h2>
+    <div class="specialties-grid">
+        <div class="specialty-card" onclick="openSpecialtyModal('Cardiac Sciences', 'https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Fcardiac_science.png&w=828&q=75', 'Our Cardiac Sciences department offers world-class comprehensive care for heart conditions, featuring advanced catheterization labs, bypass surgeries, and 24/7 cardiac emergency support.')">
+            <img style="width: 60px;" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Fcardiac_science.png&w=828&q=75" alt="Cardiac">
+            <h3>Cardiac Sciences</h3>
+        </div>
+        <div class="specialty-card" onclick="openSpecialtyModal('Neuro Sciences', 'https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Fneuroscience.png&w=828&q=75', 'Specializing in advanced neurological treatments, brain surgeries, stroke management, and comprehensive spine care with state-of-the-art diagnostic imaging.')">
+            <img style="width: 60px;" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Fneuroscience.png&w=828&q=75" alt="Neuro">
+            <h3>Neuro Sciences</h3>
+        </div>
+        <div class="specialty-card" onclick="openSpecialtyModal('Robotic Surgery', 'https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Frobotic_surgery.png&w=828&q=75', 'Pioneering minimally invasive robotic-assisted surgeries that ensure higher precision, smaller incisions, less blood loss, and significantly faster patient recovery.')">
+            <img style="width: 60px;" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Frobotic_surgery.png&w=828&q=75" alt="Robotic">
+            <h3>Robotic Surgery</h3>
+        </div>
+        <div class="specialty-card" onclick="openSpecialtyModal('Mother & Child', 'https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Fmother_%26_child.png&w=828&q=75', 'Dedicated pediatric and maternity care providing safe deliveries, neonatal intensive care units (NICU), and complete family wellness programs.')">
+            <img style="width: 60px;" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Fmother_%26_child.png&w=828&q=75" alt="Mother Child">
+            <h3>Mother & Child</h3>
+        </div>
+        <div class="specialty-card" onclick="openSpecialtyModal('Orthopedic', 'https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Forthopedic_%26_joint_replacement.png&w=828&q=75', 'Expert joint replacements, arthroscopic sports surgeries, trauma care, and rehabilitation programs designed to restore full mobility.')">
+            <img style="width: 60px;" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Forthopedic_%26_joint_replacement.png&w=828&q=75" alt="Ortho">
+            <h3>Orthopedic</h3>
+        </div>
+        <div class="specialty-card" onclick="openSpecialtyModal('Gastroenterology', 'https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Fgastroenterology_%26_hepatology.png&w=828&q=75', 'Comprehensive digestive health care offering advanced endoscopy, colonoscopy, liver treatments, and gastrointestinal surgeries.')">
+            <img style="width: 60px;" src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2Fgastroenterology_%26_hepatology.png&w=828&q=75" alt="Gastro">
+            <h3>Gastroenterology</h3>
+        </div>
+    </div>
+    <div class="specialties-footer">
+        <button>All Specialties →</button>
+    </div>
+</section>
+
+<!-- Why Choose Section -->
+<section class="why-choose">
+    <div class="why-container">
+        <div class="why-image">
+            <img src="hospital.png" alt="Hospital Building">
+        </div>
+        <div class="why-text">
+            <h2>Why Choose Aura General Hospital</h2>
+            <p>
+                Healthcare shouldn’t be a luxury. At Aura General Hospital, 
+                often regarded as the best hospital in Pimpri, our 500+ bed NABH-accredited 
+                facility brings together some of Pune’s finest specialists, ensuring exceptional 
+                care for all your health needs. Unlike other hospitals in Pimpri-Chinchwad, 
+                from walk-in consultations, our full-time specialists are dedicated solely to 
+                your care. They follow your progress, understand your case thoroughly, and are 
+                available round-the-clock...
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Our Team Section -->
+<section class="our-team">
+    <div class="team-header">
+        <h2>Our Team of Experts</h2>
+        <a href="#">View All</a>
+    </div>
+
+    <div class="team-grid">
+    <div class="team-card">
+        <img src="doc1.jpg" alt="Dr. Aarav Mehta">
+        <h3>Dr. Aarav Mehta</h3>
+        <p>Senior Director</p>
+        <button onclick="openModal('Dr. Aarav Mehta', 'doc1.jpg', 'Specialty: Cardiac Sciences', '15+ Years Experience', 'Key Achievements: Successfully performed over 2,500 open-heart surgeries. Awarded National Healthcare Excellence Medal (2024). Pioneer in minimally invasive cardiac procedures.')">View Profile</button>
+    </div>
+    <div class="team-card">
+        <img src="doc2.jpg" alt="Dr. Rohan Verma">
+        <h3>Dr. Rohan Verma</h3>
+        <p>Senior Director</p>
+        <button onclick="openModal('Dr. Rohan Verma', 'doc2.jpg', 'Specialty: Neuro Sciences', '14+ Years Experience', 'Key Achievements: Published 20+ research papers on advanced brain tumor removal. Headed the neurological trauma unit during major metro expansions. Recipient of the Global Medical Innovator Award.')">View Profile</button>
+    </div>
+    <div class="team-card">
+        <img src="doc3.jpg" alt="Dr. Ananya Sharma">
+        <h3>Dr. Ananya Sharma</h3>
+        <p>Associate Director</p>
+        <button onclick="openModal('Dr. Ananya Sharma', 'doc3.jpg', 'Specialty: Robotic Surgery', '12+ Years Experience', 'Key Achievements: Master trainer for robotic-assisted laparoscopic surgeries in South Asia. Developed a specialized post-op recovery protocol reducing patient stay duration by 30%.')">View Profile</button>
+    </div>
+</div>
+</section>
+
+<!-- Why We Stand Out Section -->
+<section class="why-standout">
+    <h2>Why We Stand Out?</h2>
+    <div class="standout-grid">
+        <!-- Card 1 -->
+        <div class="standout-card">
+            <img src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2FGroup-91.png&w=256&q=75" alt="Compassionate Care">
+            <h3>Compassionate Care</h3>
+            <p>
+                Our team of compassionate caregivers is dedicated to providing emotional support and comfort to our patients and their families. We firmly believe that empathy and understanding are essential components of holistic healthcare.
+            </p>
+        </div>
+        <!-- Card 2 -->
+        <div class="standout-card">
+            <img src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2FGroup-92.png&w=128&q=75" alt="Accessible Healthcare">
+            <h3>Accessible Healthcare</h3>
+            <p>
+                We are committed to making healthcare accessible and convenient for all our patients. We offer convenient appointment times and locations to make it easy for our patients to receive the care they need.
+            </p>
+        </div>
+        <!-- Card 3 -->
+        <div class="standout-card">
+            <img src="https://adityabirlahospital.com/_next/image?url=%2Fhomeimg%2FGroup-93.png&w=128&q=75" alt="Holistic Wellness Programs">
+            <h3>Holistic Wellness Programs</h3>
+            <p>
+                We prioritize the holistic well-being of our patients through a range of wellness packages, including preventive healthcare, comprehensive health checkups, packages tailored for seniors, well-woman checkups, and basic packages.
+            </p>
+        </div>
+        <!-- Card 4 (New) -->
+        <div class="standout-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiiWkn_wWJ2FT9SGKlCBybw5ghoVXlmgHO2oL8pJfQgaDtHJdp0UJavFc&s=10" alt="Advanced Technology">
+            <h3>Advanced Technology</h3>
+            <p>
+                We utilize state-of-the-art medical equipment and cutting-edge surgical technologies to ensure precise diagnostics, faster recovery times, and the highest standards of safety for every procedure.
+            </p>
+        </div>
+        <!-- Card 5 (New) -->
+        <div class="standout-card">
+            <img src="https://suvidhahospital.com/wp-content/uploads/2021/08/247-Emergency.jpg" alt="24/7 Emergency Care">
+            <h3>24/7 Emergency Care</h3>
+            <p>
+                Our emergency trauma and critical care units are fully equipped and staffed round-the-clock by specialized physicians and paramedics to handle urgent medical situations instantly.
+            </p>
+        </div>
+        <!-- Card 6 (New) -->
+        <div class="standout-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTHij4KwV2YVr5WRfAUGIsEsNG7SLoSJi1sqk-cjJD-Dg&s=10" alt="Pharmacy & Diagnostics">
+            <h3>Pharmacy & Diagnostics</h3>
+            <p>
+                Enjoy seamless healthcare with our in-house 24/7 pharmacy services and advanced diagnostic laboratories providing fast and accurate test results under one roof.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer Section -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-logo">
+            <img src="logo.png" alt="Hospital Logo">
+            <p>Aura General Hospital, ISCKON ROAD, CHINCHWAD, PUNE – 411033, MAHARASHTRA, INDIA</p>
+            <p>📞 +91 9881123006</p>
+            <p>✉️ corporate.desk@gauriberad.com</p>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#">Find a Doctor</a></li>
+                <li><a href="#">Book an Appointment</a></li>
+                <li><a href="#">Leave a Feedback</a></li>
+                <li><a href="#">Career</a></li>
+                <li><a href="#">Insurance & TPA</a></li>
+                <li><a href="#">International Patient</a></li>
+                <li><a href="#">Doctors by Specialty</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-links">
+            <h4>Center of Excellence</h4>
+            <ul>
+                <li><a href="#">Cardiac Sciences</a></li>
+                <li><a href="#">Neuro Sciences</a></li>
+                <li><a href="#">Oncology</a></li>
+                <li><a href="#">Mother & Child</a></li>
+                <li><a href="#">Robotic Assisted Surgery</a></li>
+                <li><a href="#">Gastro Sciences</a></li>
+                <li><a href="#">Emergency & Critical Care</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>Emergency No: +91 9881123033 | 020 30717777 / 020 40707777 | Appointment No: +91 9881123006</p>
+        <p>© 2025 Trio Health Services Ltd. | All Rights Reserved | Designed by Gauri Berad</p>
+    </div>
+</footer>
+
+<!-- Dropdown Script -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const moves = document.querySelectorAll(".panel .move1");
+    const allHiddenMenus = document.querySelectorAll("[class^='hidemove']");
+
+    moves.forEach(move => {
+        const targetNum = move.getAttribute("data-target");
+        if (!targetNum) return;
+        const hideMenu = document.querySelector(`.hidemove${targetNum}`);
+        if (!hideMenu) return;
+
+        move.addEventListener("click", (e) => {
+            e.stopPropagation();
+            allHiddenMenus.forEach(menu => menu.style.display = "none");
+            hideMenu.style.display = "block";
+        });
+
+        const closeBtn = hideMenu.querySelector(".close");
+        if (closeBtn) {
+            closeBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                hideMenu.style.display = "none";
+            });
+        }
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".hidemove1, .hidemove2, .hidemove3, .hidemove4, .move1")) {
+            allHiddenMenus.forEach(menu => menu.style.display = "none");
+        }
+    });
+});
+</script>
+</body>
+</html>
