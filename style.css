@@ -624,3 +624,266 @@ body {
     transform: translateY(-4px);
     box-shadow: 0 6px 20px rgba(0,0,0,0.08);
 }
+/* ===== FIX MOBILE LAYOUT ===== */
+@media (max-width: 768px) {
+
+    body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    /* TOP NAVIGATION */
+    .navbar {
+        width: 100%;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .firstPortion {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .logo {
+        max-width: 180px;
+        height: auto !important;
+    }
+
+    .nav-links {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .nav-links .move {
+        padding: 8px;
+    }
+
+    .nav-links li a {
+        font-size: 14px;
+        padding: 4px;
+    }
+
+    .logo2 {
+        width: 35px;
+    }
+
+    /* SECOND NAVIGATION */
+    .panel {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .nav-links1 {
+        width: 100%;
+        margin: 0 !important;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .nav-links1 li a {
+        font-size: 14px;
+    }
+
+    /* BANNER */
+    .adv {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .adv img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    /* HEADINGS */
+    .msg {
+        width: 100%;
+        padding: 10px 15px;
+    }
+
+    .msg p {
+        width: 100%;
+        height: auto;
+        margin: 10px 0;
+        font-size: 1.5rem;
+        line-height: 1.3;
+    }
+
+    .msg hr {
+        width: 60%;
+    }
+
+    /* CARDS */
+    .appointment-services,
+    .specialties-grid,
+    .team-grid,
+    .standout-grid {
+        width: 100%;
+        grid-template-columns: 1fr;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .service-card {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    /* IMAGES */
+    img {
+        max-width: 100%;
+    }
+}@media (max-width: 768px) {
+
+    /* Mobile navigation */
+    .nav-links1 {
+        margin: 0 !important;
+        width: 100%;
+        gap: 0;
+        justify-content: space-around;
+        flex-wrap: wrap;
+    }
+
+    .nav-links1 li a {
+        font-size: 14px;
+    }
+
+    .nav-links1 li {
+        padding: 8px 4px;
+    }
+
+    /* Mobile appointment cards */
+    .appointment-services {
+        width: 100%;
+        margin: 20px 0;
+        padding: 15px;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .service-card {
+        width: 100%;
+        max-width: 320px;
+        height: 100px;
+    }
+
+    .service-card-link {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+}@media (max-width: 768px) {
+
+    /* SPECIALTIES */
+    .specialties {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 30px 15px;
+    }
+
+    .specialties-grid {
+        width: 100%;
+        max-width: none;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .specialty-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* WHY CHOOSE */
+    .why-choose {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 30px 15px;
+    }
+
+    .why-container {
+        width: 100%;
+        max-width: none;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .why-image {
+        width: 100%;
+    }
+
+    .why-image img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .why-text {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .why-text h2 {
+        font-size: 1.5rem;
+    }
+
+    .why-text p {
+        font-size: 0.95rem;
+    }
+}
+@media (max-width: 768px) {
+
+    .panel {
+        justify-content: space-between;
+        padding: 10px 15px;
+    }
+
+    /* Hide navigation links initially */
+    .nav-links1 {
+        display: none;
+    }
+
+    /* Show navigation when hamburger is clicked */
+    .nav-links1.mobile-open {
+        display: flex;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        margin: 0 !important;
+        padding: 10px 0;
+        background-color: #1e3a8a;
+        flex-direction: column;
+        gap: 0;
+        z-index: 2000;
+    }
+
+    .nav-links1.mobile-open li {
+        width: 100%;
+        text-align: center;
+        padding: 12px 0;
+    }
+
+    .nav-links1.mobile-open li a {
+        font-size: 17px;
+    }
+
+    .panel .log {
+        display: flex;
+        margin-left: auto;
+    }
+
+    #menu {
+        font-size: 22px;
+        color: white;
+        cursor: pointer;
+    }
+}

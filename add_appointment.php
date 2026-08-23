@@ -1,12 +1,11 @@
-<<<<<<< HEAD
 <?php
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
 // Database connection
 $servername = "localhost"; 
-$username = "gauri"; 
-$password = "GvB27092001#@"; 
+$username = "root"; 
+$password = ""; 
 $dbname = "hospital_management_db";
 
 $conn = new mysqli($servername, $username, $password, $dbname);
